@@ -1,0 +1,7 @@
+testing/results/*
+testing/workspace/*
+testing/zip_verify/*
+*.tmp
+*.log
+stdout.txt
+stderr.txt

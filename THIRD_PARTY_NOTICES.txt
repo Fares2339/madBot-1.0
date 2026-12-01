@@ -1,0 +1,42 @@
+THIRD-PARTY SOFTWARE NOTICES
+============================
+
+madBot 1.0 includes third-party software components.
+
+1. DOSBox 0.74-3
+----------------
+License: GNU General Public License (GPL), Version 2.
+
+The DOSBox source archive and license documentation are included in:
+dosbox/source/
+dosbox/Documentation/
+
+2. SDL 1.2.13
+-------------
+License: GNU Lesser General Public License (LGPL), Version 2.1.
+
+The SDL source archive is included in:
+dosbox/source/SDL-1.2.13.tar.gz
+
+3. SDL_net 1.2.6
+----------------
+License: GNU Lesser General Public License (LGPL), Version 2.1.
+
+The SDL_net source archive is included in:
+dosbox/source/SDL_net-1.2.6.tar.gz
+
+4. Additional Information
+-------------------------
+The bundled DOSBox executable and supporting DLL files are third-party
+components and are not original madBot code.
+
+The source archives are provided for reference and license compliance.
+The exact correspondence between the bundled SDL binary and the
+available SDL source, including DOSBox-specific modifications, remains
+subject to verification.
+
+Users should consult the original license files included in the
+respective source archives and documentation directories.
+
+madBot's own source code is a separate work and is not relicensed by
+the notices above.

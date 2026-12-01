@@ -1,0 +1,59 @@
+﻿# madBot 1.0 – Software Testing Report
+
+## 1. Functional Testing
+
+| Test ID | Test Case | Input / Action | Expected Result |
+|---|---|---|---|
+| TC-01 | Create ARC Archive | Add a valid TXT file | ARC archive is created successfully |
+| TC-02 | List ARC Contents | List an existing archive | Archive contents are displayed |
+| TC-03 | Extract ARC Archive | Extract an existing archive | Files are extracted successfully |
+| TC-04 | Create ZIP Archive | Create ZIP using a valid TXT file | ZIP archive is created |
+| TC-05 | RLE Compression | Archive a repetitive text file | File size is reduced |
+| TC-06 | CRC32 Verification | Check archived file integrity | CRC32 value is calculated correctly |
+| TC-07 | Empty File | Archive an empty TXT file | Empty file is handled correctly |
+| TC-08 | Duplicate Archive | Create an archive with an existing name | Existing archive is protected |
+| TC-09 | Existing Extracted File | Extract a file that already exists | Existing file is not overwritten |
+| TC-10 | Maximum File Size | Archive a file of 18,000 bytes | File is processed successfully |
+| TC-11 | Oversized File | Archive a file of 18,001 bytes | File is rejected safely |
+
+## 2. User Interface Testing
+
+| Test ID | Test Case | Input / Action | Expected Result |
+|---|---|---|---|
+| UI-01 | Launch Application | Run RUN_MADBOT.BAT | Main menu appears |
+| UI-02 | Add Files | Select option 1 | File selection menu appears |
+| UI-03 | List Archive | Select option 2 | Archive name is requested |
+| UI-04 | Extract Archive | Select option 3 | Archive name is requested |
+| UI-05 | Create ZIP | Select option 4 | ZIP archive creation starts |
+| UI-06 | Available Files | Select option 5 | Available TXT files are displayed |
+| UI-07 | About Screen | Select option 6 | Project information appears |
+| UI-08 | Exit Application | Select option 0 | Application closes |
+| UI-09 | Invalid Menu Option | Enter an invalid option | Error message is displayed |
+| UI-10 | Invalid File Selection | Enter an unavailable file number | Error message is displayed |
+| UI-11 | Empty Archive Name | Press Enter without a name | Error message is displayed |
+| UI-12 | Return to Main Menu | Finish an operation | Main menu appears again |
+
+## 3. Test Results
+
+| Test Category | Total Test Cases | Verified | Pending |
+|---|---:|---:|---:|
+| Functional Testing | 11 | 10 | 1 |
+| User Interface Testing | 12 | 5 | 7 |
+| Total | 23 | 15 | 8 |
+
+**Verified Functional Tests:** TC-01 to TC-10.
+
+**Verified UI Tests:** UI-01 to UI-05.
+
+**Pending Tests:** TC-11 and UI-06 to UI-12.
+## 4. Conclusion
+
+The testing process is designed to verify the main functionality, input validation, archive handling, and user interface behavior of madBot 1.0.
+
+Each test should be executed and its actual result recorded before the final project submission.
+
+**Project:** madBot Archive Manager  
+**Version:** 1.0  
+**Language:** 8086 Assembly  
+**Interface:** Windows Batch  
+**Environment:** DOSBox

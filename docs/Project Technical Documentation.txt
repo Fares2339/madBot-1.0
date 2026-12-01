@@ -1,0 +1,277 @@
+﻿# madBot 1.0
+# Project Technical Documentation
+
+**Project Type:** File Archiving Utility  
+**Programming Language:** 8086 Assembly  
+**Execution Environment:** DOSBox  
+**User Interface:** Windows Batch  
+**Version:** 1.0
+
+---
+
+# 1. Introduction
+
+madBot is a lightweight file archiving utility developed using 8086 Assembly Language.
+
+The main purpose of this project is to implement basic file archiving operations at a low level, including file handling, data compression, archive management, and data integrity checking.
+
+The application supports two archive formats:
+
+- ARC: Supports file storage and RLE compression.
+- ZIP: Creates ZIP archives using the Stored method.
+
+A Windows Batch interface is provided to make the application easier to operate.
+
+# 2. System Architecture
+
+The project consists of three main layers:
+
+### 2.1 User Interface Layer
+
+The Windows Batch interface is responsible for:
+
+- Displaying the main menu.
+- Accepting user selections.
+- Listing available TXT files.
+- Collecting archive names.
+- Launching DOSBox.
+- Passing commands to the Assembly executable.
+
+Main file:
+
+`RUN_MADBOT.BAT`
+
+### 2.2 Archiving Engine
+
+The Assembly executable is the core of madBot.
+
+It handles:
+
+- Command-line parsing.
+- File operations.
+- Archive creation.
+- Archive listing.
+- Archive extraction.
+- Compression and decompression.
+- CRC32 calculation.
+
+Main executable:
+
+`ARC.EXE`
+
+### 2.3 Execution Environment
+
+DOSBox provides the DOS environment required to execute the 8086 Assembly program.
+
+The Batch interface mounts the project directory and executes ARC.EXE through DOSBox.
+
+# 3. Main Program Operations
+
+madBot provides four main archiving operations.
+
+## 3.1 Create ARC Archive
+
+The program reads the selected input files and stores their information and data inside an ARC archive.
+
+Depending on the data, the program can use RLE compression or store the data without compression.
+
+Command:
+
+`ARC A TEST.ARC TEST.TXT`
+
+## 3.2 List Archive Contents
+
+This operation reads an existing ARC archive and displays information about its stored files.
+
+The displayed information includes:
+
+- File name.
+- Compression method.
+- Original size.
+- Packed size.
+- Compression ratio.
+- CRC32 checksum.
+
+Command:
+
+`ARC L TEST.ARC`
+
+## 3.3 Extract Archive
+
+The extraction operation reads archived entries and restores their original file contents.
+
+If an extracted file already exists, the program avoids overwriting it.
+
+Command:
+
+`ARC X TEST.ARC`
+
+## 3.4 Create ZIP Archive
+
+The program can create ZIP archives using the Stored compression method.
+
+This means file data is stored without applying compression.
+
+Command:
+
+`ARC Z TEST.ZIP TEST.TXT`
+
+# 4. Compression Algorithm: RLE
+
+## 4.1 What is RLE?
+
+Run-Length Encoding (RLE) is a simple lossless compression algorithm.
+
+It reduces data size by replacing consecutive repeated characters with a representation containing the character and its repetition count.
+
+For example, the following data:
+
+`AAAAAABBBBCCC`
+
+Can be represented conceptually as:
+
+`6A4B3C`
+
+Instead of storing every repeated character separately, the algorithm stores the repetition information.
+
+## 4.2 Advantages
+
+- Simple implementation.
+- Low computational requirements.
+- Suitable for repetitive data.
+- Lossless compression.
+
+## 4.3 Limitations
+
+RLE is not effective for every type of data.
+
+Files containing mostly different characters may not become smaller after compression.
+
+# 5. Data Integrity: CRC32
+
+## 5.1 What is CRC32?
+
+CRC32 stands for Cyclic Redundancy Check (32-bit).
+
+It is used to calculate a checksum representing the contents of a file.
+
+The checksum can be used to detect accidental changes or corruption in data.
+
+## 5.2 How It Works
+
+1. The program reads the input data.
+2. CRC32 calculations are performed on the data.
+3. A 32-bit checksum is generated.
+4. The checksum is associated with the archived file.
+5. The checksum can be used to check data integrity.
+
+## 5.3 Why CRC32?
+
+CRC32 provides:
+
+- Efficient checksum calculation.
+- Detection of many common data errors.
+- A compact 32-bit checksum value.
+
+CRC32 is an error-detection mechanism, not a cryptographic security mechanism.
+
+# 6. File Handling
+
+The project uses DOS file operations to manage files.
+
+The archiving engine needs to:
+
+- Open input files.
+- Read file data.
+- Create archive files.
+- Write archive headers and file contents.
+- Read archive entries.
+- Restore extracted files.
+
+The program also handles important cases such as empty files, existing files, and maximum supported file size.
+
+# 7. ZIP Archive Structure
+
+The ZIP format organizes archive information into structured records.
+
+A typical ZIP archive contains:
+
+1. Local File Header.
+2. File Data.
+3. Central Directory Entry.
+4. End of Central Directory Record.
+
+madBot creates ZIP archives using the Stored method, which does not compress file contents.
+
+The ZIP implementation is designed around the supported features of this project rather than every optional ZIP specification feature.
+
+# 8. Project File Organization
+
+The source code is organized into one main Assembly source file, modular include files, and Windows Batch launchers.
+
+| File | Responsibility |
+|---|---|
+| ARC.ASM | Main Assembly source file and compilation entry point |
+| MAIN.ASM | Main program execution procedure |
+| DATA.INC | Data declarations and buffers |
+| CLI.INC | Command-line parsing and argument handling |
+| DISPLAY.INC | Screen output and display routines |
+| FILE_IO.INC | DOS file input/output operations |
+| CRC32.INC | CRC32 checksum calculation |
+| RLE.INC | RLE compression and decompression routines |
+| ARC_FMT.INC | ARC archive format handling |
+| ZIP_FMT.INC | ZIP archive format handling |
+| ARC.EXE | Compiled executable |
+| RUN_MADBOT.BAT | Main Windows Batch launcher and menu |
+| RUN_MADBOT_V1.0.BAT | Saved version 1.0 launcher copy |
+| RUN_MADBOT_BACKUP.BAT | Backup copy of the launcher |
+
+The include files are assembled through ARC.ASM during compilation.
+
+# 9. Error Handling
+
+madBot handles several situations that may occur during execution:
+
+- Invalid commands.
+- Missing archive files.
+- Existing archive files.
+- Existing extracted files.
+- Empty input files.
+- Unsupported file sizes.
+- Invalid file selections through the Batch interface.
+
+These checks help prevent unexpected behavior and protect existing files.
+
+# 10. Limitations
+
+The current version has the following limitations:
+
+- The program operates in a DOSBox environment.
+- File names follow DOS 8.3 naming conventions.
+- ZIP archives are created using the Stored method without compression.
+- ZIP archive extraction is not currently supported.
+- ARC archive listing and extraction are supported.
+- The Batch interface displays TXT files for selection.
+- The maximum supported file size is 18,000 bytes.
+- Creating an archive with an existing archive name is not allowed; existing archives are protected.
+
+# 11. Future Improvements
+
+Possible future enhancements include:
+
+- Supporting additional compression algorithms.
+- Supporting more file extensions.
+- Improving archive management.
+- Adding more ZIP functionality.
+- Supporting larger files.
+- Improving error reporting and user interaction.
+
+# 12. Conclusion
+
+madBot 1.0 demonstrates the implementation of a file archiving utility using 8086 Assembly Language.
+
+The project combines low-level file handling, RLE compression, CRC32 integrity checking, ARC archive operations, and ZIP archive creation.
+
+It also demonstrates how Assembly programs can interact with a higher-level interface through command-line execution.
+
+**madBot 1.0 – Archive Manager**
