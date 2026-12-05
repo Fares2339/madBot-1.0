@@ -1,7 +1,6 @@
-testing/results/*
-testing/workspace/*
-testing/zip_verify/*
+testing/*
 *.tmp
 *.log
 stdout.txt
 stderr.txt
+__pycache__/

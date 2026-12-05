@@ -76,6 +76,12 @@ madBot/
 
 │   └── SDL_net.dll
 
+├── gui/
+
+│   ├── madbot_gui.py
+
+│   └── engine.py
+
 ├── src/
 
 │   ├── ARC.ASM
@@ -123,6 +129,42 @@ madBot/
 
 
 **Important:** Do not move individual files out of their original folders.
+
+
+
+## Desktop GUI (Python)
+
+
+
+`gui/madbot_gui.py` is a graphical front end for the same engine. It runs on Windows, macOS and Linux and needs only Python 3.9+ with Tkinter (included with the python.org installers).
+
+
+
+```bash
+python3 gui/madbot_gui.py
+```
+
+
+
+On Windows, use `py gui\madbot_gui.py`.
+
+
+
+- **Windows:** uses the bundled `dosbox/DOSBox.exe`.
+
+- **macOS / Linux:** install DOSBox 0.74-3 (from dosbox.com, or your distribution's `dosbox` package). The GUI finds it in `/Applications` or on `PATH`, or you can pick it with **Locate DOSBox…**. You can also set the `MADBOT_DOSBOX` environment variable to the DOSBox executable.
+
+
+
+The GUI uses the same folders as `RUN_MADBOT.BAT`:
+
+- `testing/input` for input files
+
+- `testing/archives/ARC` and `testing/archives/ZIP` for archives
+
+- `testing/results` for extracted files
+
+`ARC.EXE` runs inside DOSBox in the background, and its output appears in the **Engine output** panel. ZIP archives are listed with Python's `zipfile` module, because `ARC.EXE` has no ZIP list command. This also checks that each ZIP the engine creates is valid.
 
 
 
